@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyoVita — Protéines Vocales, Métabolisme TDEE & Suivi GLP-1 Optionnel (iPhone, iPad & Apple Watch)</title>
+  <meta name="description" content="Compagnon 100 % privé sur iPhone, iPad & Apple Watch : protéines en 3 secondes à la voix, poids lissé, Coach TDEE adaptatif, Wiki IA local, module optionnel GLP-1 et rapport PDF médecin." />
+  <style>
+    :root {
+      --emerald-deep: #0F3D33;
+      --emerald-mid: #1B6653;
+      --sage-mint: #6EE7B7;
+      --coral-warm: #E48D72;
+      --aqua-water: #3B82F6;
+      --cream-bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #12211D;
+      --muted: #52635E;
+      --border: rgba(15, 61, 51, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--cream-bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 245, 240, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--emerald-deep);
+      text-decoration: none;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 61, 51, 0.22);
+    }
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: var(--emerald-deep);
+      color: #fff;
+      border-color: var(--emerald-deep);
+    }
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 24px 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(27, 102, 83, 0.10);
+      color: var(--emerald-mid);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      color: var(--emerald-deep);
+    }
+    .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mid));
+      color: #fff;
+      text-decoration: none;
+      padding: 15px 26px;
+      border-radius: 16px;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(15, 61, 51, 0.24);
+    }
+    .trust-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    .preview-card {
+      background: linear-gradient(155deg, #0F3D33, #175445);
+      color: #fff;
+      padding: 28px;
+      border-radius: 28px;
+      box-shadow: 0 24px 50px rgba(15, 61, 51, 0.26);
+    }
+    .rings-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .mini-ring {
+      background: rgba(255, 255, 255, 0.09);
+      padding: 14px 10px;
+      border-radius: 18px;
+      text-align: center;
+    }
+    .mini-ring strong { display: block; font-size: 1.15rem; margin-bottom: 2px; }
+    .mini-ring span { font-size: 0.76rem; opacity: 0.85; }
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 24px;
+    }
+    h2 {
+      font-size: 1.85rem;
+      color: var(--emerald-deep);
+      margin-bottom: 24px;
+      letter-spacing: -0.015em;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 61, 51, 0.04);
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--emerald-deep);
+    }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      background: var(--surface);
+      padding: 26px;
+      border-radius: 22px;
+      border: 2px solid var(--border);
+    }
+    .price-card.featured {
+      border-color: var(--emerald-mid);
+      box-shadow: 0 14px 34px rgba(27, 102, 83, 0.12);
+    }
+    .price-tag {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      margin: 10px 0 6px;
+    }
+    .disclaimer-box {
+      background: #EFECE4;
+      border-left: 4px solid var(--emerald-mid);
+      padding: 20px 24px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer {
+      max-width: 1120px;
+      margin: 20px auto 40px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--emerald-mid); font-weight: 600; text-decoration: none; margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="MyoVita App Icon" />
+        <span>MyoVita</span>
+      </a>
+      <div class="lang-bar" role="navigation" aria-label="Language switcher">
+        <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" onclick="setLang('it')">IT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="badge" id="t-badge">🔒 100 % Privé On-Device · Face ID · iPhone, iPad & Apple Watch</div>
+        <h1 id="t-title">Votre compagnon GLP-1, Protéines & Métabolisme Durable.</h1>
+        <p class="lead" id="t-lead">
+          Protégez votre masse musculaire en 3 secondes à la voix, visualisez votre courbe pharmacocinétique éducative et stabilisez votre poids après le parcours — sans revente de données ni chiffres rouges culpabilisants.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#pricing" id="t-cta">Essayer 7 jours gratuitement sur l'App Store</a>
+        </div>
+        <p class="trust-note" id="t-trust">✓ Zéro compte obligatoire · ✓ Base hors-ligne 700+ aliments (CIQUAL/USDA) · ✓ Sources PubMed & EMA cliquables</p>
+      </div>
+
+      <div class="preview-card" aria-label="Interactive App Preview">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:0.95rem;" id="t-card-title">Courbe Éducative 7 Jours & Bouclier Muscle</strong>
+          <span style="background:rgba(110,231,183,0.2);color:#6EE7B7;padding:3px 10px;border-radius:99px;font-size:0.78rem;font-weight:700;">Steady-State 92%</span>
+        </div>
+        <!-- Clean SVG Pharmacokinetic Curve -->
+        <svg viewBox="0 0 360 120" width="100%" height="120" role="img" aria-label="Pharmacokinetic absorption and gentle decline curve">
+          <defs>
+            <linearGradient id="pkGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <path d="M10,98 C45,25 95,18 145,32 C215,52 285,72 350,86 L350,112 L10,112 Z" fill="url(#pkGrad)"/>
+          <path d="M10,98 C45,25 95,18 145,32 C215,52 285,72 350,86" fill="none" stroke="#6EE7B7" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="95" cy="22" r="5" fill="#F4A28C"/>
+        </svg>
+        <p style="font-size:0.76rem;opacity:0.82;margin-top:4px;" id="t-voice-sample">🎙️ « 2 œufs brouillés, un skyr et une pomme » → analysé en local :</p>
+        <div class="rings-row">
+          <div class="mini-ring"><strong style="color:#6EE7B7;">+29 g</strong><span id="t-r1">Protéines</span></div>
+          <div class="mini-ring"><strong style="color:#F4A28C;">+4 g</strong><span id="t-r2">Fibres</span></div>
+          <div class="mini-ring"><strong style="color:#93C5FD;">2,2 L</strong><span id="t-r3">Hydratation</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2 id="t-sec1">4 avantages pensés pour votre santé et votre intimité</h2>
+      <div class="grid-4">
+        <div class="card">
+          <h3 id="t-f1-t">1. 100 % Privé & Verrouillage Face ID</h3>
+          <p id="t-f1-d">Aucune donnée médicale ne part sur un serveur publicitaire. Mode Widget Discret sans mention « GLP-1 » sur votre écran verrouillé.</p>
+        </div>
+        <div class="card">
+          <h3 id="t-f2-t">2. Protéines, Fibres & Eau en 3 Secondes</h3>
+          <p id="t-f2-d">Dictée vocale locale, scanner code-barres OpenFoodFacts et lecture OCR d'étiquette nutritionnelle Vision en 5 langues.</p>
+        </div>
+        <div class="card">
+          <h3 id="t-f3-t">3. Courbe Multi-Prises & Rotation 6 Zones</h3>
+          <p id="t-f3-d">Modèle bi-exponentiel documenté (PubMed / EMA), schéma corporel 6 zones mettant en avant la zone la plus reposée et gestion du stock frigo.</p>
+        </div>
+        <div class="card">
+          <h3 id="t-f4-t">4. Coach TDEE & Rapport PDF Médecin</h3>
+          <p id="t-f4-d">Poids lissé exponentiel (Apple Santé), stabilisation Après-GLP-1 anti-rebond et bilan PDF 1 page prêt pour votre consultation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 id="t-sec2">Tarifs transparents · Partage Familial inclus</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <strong id="t-p0-name">Gratuit à vie</strong>
+          <div class="price-tag">0 €</div>
+          <p id="t-p0-desc">Journal des prises & rotation 6 zones, courbe du cycle 7 jours, poids lissé, hydratation & 3 saisies express/jour.</p>
+        </div>
+        <div class="price-card featured">
+          <strong id="t-p1-name">MyoVita Pro Annuel · Essai 7j</strong>
+          <div class="price-tag">59,99 €<span style="font-size:0.95rem;font-weight:600;"> / an</span></div>
+          <p id="t-p1-desc">Soit 4,99 €/mois. Courbe steady-state complète, Voix/OCR/Scan illimités, Coach TDEE Stabilisation, Rapport PDF Médecin, Face ID & Watch.</p>
+        </div>
+        <div class="price-card">
+          <strong id="t-p2-name">Mensuel ou Accès à Vie</strong>
+          <div class="price-tag">9,99 €<span style="font-size:0.95rem;font-weight:600;"> / mois</span></div>
+          <p id="t-p2-desc">Flexible sans engagement, ou Achat Unique Lifetime à 99,99 € (zéro abonnement, Partage Familial Apple inclus).</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="disclaimer-box" id="t-disclaimer">
+        <strong>Avertissement médical & Sources scientifiques (Conformité Apple Guideline 1.4.1) :</strong>
+        MyoVita est exclusivement un journal personnel d'auto-suivi nutritionnel et un outil éducatif de visualisation basé sur les demi-vies moyennes publiées (Jensen et al., PubMed PMID 28266779 ; Jastreboff et al., PMID 35658024 ; Prado, Phillips & Heymsfield, PMID 39265590 ; tables ANSES-CIQUAL & USDA). MyoVita ne fournit aucun avis médical et ne prescrit ni ne modifie jamais une dose médicamenteuse. Consultez toujours votre médecin.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a href="privacy.html" id="t-link-privacy">Politique de Confidentialité (HealthKit)</a>
+      <a href="terms.html" id="t-link-terms">CGU & Avertissement Médical</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>
+    </div>
+    <div>© 2026 MyoVita · 100% On-Device Health Companion</div>
+  </footer>
+
+  <script>
+    const COPY = {
+      fr: {
+        badge: "🔒 100 % Privé On-Device · Face ID · iPhone, iPad & Apple Watch",
+        title: "Votre compagnon GLP-1, Protéines & Métabolisme Durable.",
+        lead: "Protégez votre masse musculaire en 3 secondes à la voix, visualisez votre courbe pharmacocinétique éducative et stabilisez votre poids après le parcours — sans revente de données ni chiffres rouges culpabilisants.",
+        cta: "Essayer 7 jours gratuitement sur l'App Store",
+        trust: "✓ Zéro compte obligatoire · ✓ Base hors-ligne 700+ aliments (CIQUAL/USDA) · ✓ Sources PubMed & EMA cliquables",
+        r1: "Protéines", r2: "Fibres", r3: "Hydratation",
+        sec1: "4 avantages pensés pour votre santé et votre intimité",
+        f1t: "1. 100 % Privé & Verrouillage Face ID", f1d: "Aucune donnée médicale ne part sur un serveur publicitaire. Mode Widget Discret sans mention « GLP-1 » sur votre écran verrouillé.",
+        f2t: "2. Protéines, Fibres & Eau en 3 Secondes", f2d: "Dictée vocale locale, scanner code-barres OpenFoodFacts et lecture OCR d'étiquette nutritionnelle Vision en 5 langues.",
+        f3t: "3. Courbe Multi-Prises & Rotation 6 Zones", f3d: "Modèle bi-exponentiel documenté (PubMed / EMA), schéma corporel 6 zones mettant en avant la zone la plus reposée et stock frigo.",
+        f4t: "4. Coach TDEE & Rapport PDF Médecin", f4d: "Poids lissé exponentiel (Apple Santé), stabilisation Après-GLP-1 anti-rebond et bilan PDF 1 page prêt pour votre consultation.",
+        sec2: "Tarifs transparents · Partage Familial inclus",
+        disclaimer: "Avertissement médical (Guideline 1.4.1) : MyoVita est un journal personnel d'auto-suivi nutritionnel et un outil éducatif basé sur les publications PubMed / EMA (PMID 28266779, 35658024, 39265590). Il ne prescrit ni ne modifie jamais une dose. Consultez toujours votre médecin."
+      },
+      en: {
+        badge: "🔒 100% On-Device Privacy · Face ID · iPhone, iPad & Apple Watch",
+        title: "Your GLP-1, Protein & Sustainable Metabolism Companion.",
+        lead: "Protect your lean muscle in 3 seconds by voice, explore your educational pharmacokinetic curve, and lock in results post-treatment — zero data resale, zero punitive red numbers.",
+        cta: "Start your 7-day free trial on the App Store",
+        trust: "✓ No account required · ✓ 700+ offline verified foods (USDA/CIQUAL) · ✓ Clickable PubMed & EMA sources",
+        r1: "Protein", r2: "Fiber", r3: "Hydration",
+        sec1: "4 advantages built for muscle preservation and privacy",
+        f1t: "1. 100% Private & Face ID Lock", f1d: "Zero health data sent to ad clouds. Discreet Widget Mode hides any 'GLP-1' label on your public Lock Screen.",
+        f2t: "2. Protein, Fiber & Water in 3 Seconds", f2d: "On-device voice meal logging, OpenFoodFacts barcode scanner, and local Vision nutrition label OCR in 5 languages.",
+        f3t: "3. Steady-State PK Curve & 6-Zone Map", f3d: "Peer-reviewed bi-exponential superposition model, 6-zone anatomical body rotation map, and fridge supply tracker.",
+        f4t: "4. Adaptive TDEE & 1-Page Doctor PDF", f4d: "Smoothed True Weight Trend (Apple Health), post-GLP-1 stabilization bridge, and 1-click physician consultation PDF.",
+        sec2: "Transparent pricing · Apple Family Sharing included",
+        disclaimer: "Medical Disclaimer (Guideline 1.4.1): MyoVita is strictly a personal nutrition self-tracking journal and educational visualization tool citing official PubMed/EMA literature (PMID 28266779, 35658024, 39265590). Never prescribes or alters medication doses. Always consult your physician."
+      },
+      de: {
+        badge: "🔒 100 % Lokal & Privat · Face ID · iPhone, iPad & Apple Watch",
+        title: "Ihr Begleiter für GLP-1, Proteine & Nachhaltigen Stoffwechsel.",
+        lead: "Schützen Sie Ihre Muskelmasse in 3 Sekunden per Sprache, verstehen Sie Ihre edukative Wirkstoffkurve und stabilisieren Sie Ihr Gewicht ohne Jo-Jo-Effekt — lokal verschlüsselt.",
+        cta: "7 Tage kostenlos im App Store testen",
+        trust: "✓ Kein Konto-Zwang · ✓ 700+ geprüfte Offline-Lebensmittel · ✓ Offizielle PubMed- & EMA-Quellen",
+        r1: "Protein", r2: "Ballaststoffe", r3: "Wasser",
+        sec1: "4 Vorteile für Muskelschutz und absolute Diskretion",
+        f1t: "1. 100 % Lokal & Face ID Schutz", f1d: "Keine Weitergabe von Gesundheitsdaten. Diskreter Widget-Modus ohne „GLP-1“-Anzeige auf dem Sperrbildschirm.",
+        f2t: "2. Protein, Ballaststoffe & Wasser in 3 Sek.", f2d: "Lokale Spracheingabe, Barcode-Scanner und Vision-Nährwertetiketten-OCR in 5 Sprachen.",
+        f3t: "3. Steady-State-Kurve & 6-Zonen-Rotation", f3d: "Wissenschaftliches Superpositionsmodell (PubMed/EMA), 6-Zonen-Körperkarte und Kühlschrank-Vorratsmanager.",
+        f4t: "4. Adaptiver TDEE-Coach & Arzt-PDF", f4d: "Geglätteter Gewichtstrend (Apple Health), Nach-GLP-1-Stabilisierung und 1-seitiger PDF-Arztbericht.",
+        sec2: "Transparente Preise · Familienfreigabe inklusive",
+        disclaimer: "Medizinischer Hinweis: MyoVita ist ausschließlich ein persönliches Ernährungstagebuch und edukatives Visualisierungstool auf Basis veröffentlichter Literatur (PubMed PMID 28266779, 35658024, 39265590). Keine Dosierungsempfehlungen. Fragen Sie stets Ihre Ärztin oder Ihren Arzt."
+      },
+      es: {
+        badge: "🔒 100 % Privado en tu iPhone · Face ID · iPad & Apple Watch",
+        title: "Tu compañero GLP-1, Proteínas y Metabolismo Sostenible.",
+        lead: "Protege tu masa muscular en 3 segundos con la voz, comprende tu curva farmacocinética educativa y estabiliza tu peso sin efecto rebote — sin venta de datos médicos.",
+        cta: "Probar 7 días gratis en el App Store",
+        trust: "✓ Sin cuenta obligatoria · ✓ 700+ alimentos verificados sin conexión · ✓ Fuentes PubMed y EMA",
+        r1: "Proteínas", r2: "Fibra", r3: "Hidratación",
+        sec1: "4 ventajas diseñadas para tu salud y privacidad",
+        f1t: "1. 100 % Privado y Bloqueo Face ID", f1d: "Tus datos de salud nunca se venden. Modo Widget Discreto sin mostrar «GLP-1» en la pantalla de bloqueo.",
+        f2t: "2. Proteínas, Fibra y Agua en 3 Segundos", f2d: "Dictado por voz local, escáner de código de barras y lectura OCR de etiquetas nutricionales en 5 idiomas.",
+        f3t: "3. Curva Educativa y Rotación 6 Zonas", f3d: "Modelo biexponencial publicado (PubMed/EMA), mapa anatómico de 6 zonas y control de reserva en nevera.",
+        f4t: "4. Coach TDEE Adaptativo y PDF Médico", f4d: "Peso suavizado exponencial (Apple Salud), modo estabilización Post-GLP-1 e informe PDF de 1 página.",
+        sec2: "Precios transparentes · En Familia de Apple incluido",
+        disclaimer: "Aviso médico: MyoVita es exclusivamente un diario personal de seguimiento nutricional y visualización educativa (PubMed PMID 28266779, 35658024, 39265590). Nunca prescribe ni modifica dosis. Consulte siempre a su médico."
+      },
+      it: {
+        badge: "🔒 100% Privato sul Dispositivo · Face ID · iPhone, iPad & Apple Watch",
+        title: "Il tuo compagno GLP-1, Proteine e Metabolismo Duraturo.",
+        lead: "Proteggi la massa muscolare in 3 secondi con la voce, esplora la curva farmacocinetica educativa e stabilizza il peso senza effetto rimbalzo — zero rivendita di dati.",
+        cta: "Prova gratis per 7 giorni su App Store",
+        trust: "✓ Nessun account obbligatorio · ✓ 700+ alimenti verificati offline · ✓ Fonti ufficiali PubMed ed EMA",
+        r1: "Proteine", r2: "Fibre", r3: "Idratazione",
+        sec1: "4 vantaggi creati per i tuoi muscoli e la tua privacy",
+        f1t: "1. 100% Privato e Blocco Face ID", f1d: "Nessun dato sanitario inviato a cloud pubblicitari. Modalità Widget Discreto senza scritta «GLP-1» sulla schermata di blocco.",
+        f2t: "2. Proteine, Fibre e Acqua in 3 Secondi", f2d: "Dettatura vocale locale, scanner codice a barre e lettura OCR delle etichette nutrizionali in 5 lingue.",
+        f3t: "3. Curva Multi-Dose e Rotazione 6 Zone", f3d: "Modello bi-esponenziale documentato (PubMed/EMA), mappa corporea a 6 zone e gestione scorta in frigo.",
+        f4t: "4. Coach TDEE Adattivo e PDF Medico", f4d: "Peso smussato esponenziale (Apple Salute), stabilizzazione Post-GLP-1 e report PDF di 1 pagina per il medico.",
+        sec2: "Prezzi trasparenti · In Famiglia Apple incluso",
+        disclaimer: "Avvertenza medica: MyoVita è esclusivamente un diario personale nutrizionale e uno strumento educativo (PubMed PMID 28266779, 35658024, 39265590). Non prescrive né modifica mai alcun dosaggio. Consulta sempre il tuo medico."
+      }
+    };
+
+    function setLang(lang) {
+      const c = COPY[lang] || COPY.fr;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === lang));
+      document.getElementById('t-badge').textContent = c.badge;
+      document.getElementById('t-title').textContent = c.title;
+      document.getElementById('t-lead').textContent = c.lead;
+      document.getElementById('t-cta').textContent = c.cta;
+      document.getElementById('t-trust').textContent = c.trust;
+      document.getElementById('t-r1').textContent = c.r1;
+      document.getElementById('t-r2').textContent = c.r2;
+      document.getElementById('t-r3').textContent = c.r3;
+      document.getElementById('t-sec1').textContent = c.sec1;
+      document.getElementById('t-f1-t').textContent = c.f1t;
+      document.getElementById('t-f1-d').textContent = c.f1d;
+      document.getElementById('t-f2-t').textContent = c.f2t;
+      document.getElementById('t-f2-d').textContent = c.f2d;
+      document.getElementById('t-f3-t').textContent = c.f3t;
+      document.getElementById('t-f3-d').textContent = c.f3d;
+      document.getElementById('t-f4-t').textContent = c.f4t;
+      document.getElementById('t-f4-d').textContent = c.f4d;
+      document.getElementById('t-sec2').textContent = c.sec2;
+      document.getElementById('t-disclaimer').textContent = c.disclaimer;
+    }
+  </script>
+</body>
+</html>
